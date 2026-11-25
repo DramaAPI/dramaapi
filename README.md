@@ -1,0 +1,104 @@
+# DramaAPI: Short Drama API
+
+**One REST API for short-drama platforms:** DramaBox, ReelShort, ShortMax, GoodShort, DramaWave, MoboReels, NetShort, FlickReels and more. Search series, list episodes and get playable stream URLs with subtitles, all with the same JSON shape on every provider.
+
+**Website and docs:** https://dramaapi.live · **Free key:** https://dramaapi.live/register
+
+```bash
+# search every platform at once, English catalogues only
+curl -H "X-API-Key: YOUR_KEY" "https://dramaapi.live/api/v1/search?keyword=billionaire&lang=en"
+```
+
+## Features
+
+- **20+ providers** behind one interface. Switching platforms means changing one word in the path.
+- **Search, series details, episode lists and stream URLs** (HLS or MP4) as JSON.
+- **Subtitles** as WebVTT files per language where the provider has them (DramaWave up to 31 languages, WeTV, DramaNova, MoboReels).
+- **Many languages:** English, Spanish, Portuguese, Indonesian, Thai, Korean, Japanese, Arabic, Turkish and more.
+- **Free 3-day trial key** with 1,000 requests. Paid plans from $50 a month.
+
+## Endpoints
+
+All requests need your key in the `X-API-Key` header. Base URL: `https://dramaapi.live`.
+
+| Method | Path | What it returns |
+|---|---|---|
+| GET | `/api/status` | Providers with series and episode counts (no key needed) |
+| GET | `/{provider}/api/v1/home?lang=en&page=1` | Catalogue listing for a provider |
+| GET | `/api/v1/search?keyword=love&lang=en` | Search **every provider at once**; each result says where it is |
+| GET | `/{provider}/api/v1/search?keyword=love&lang=en` | Series matching a title in one provider |
+| GET | `/{provider}/api/v1/detail/{seriesId}` | One series: title, cover, description, episode count |
+| GET | `/{provider}/api/v1/episodes/{seriesId}` | Episode list |
+| GET | `/{provider}/api/v1/play/{seriesId}/{episode}` | Stream URL, format and subtitles for one episode |
+
+Example `play` response:
+
+```json
+{
+  "status": true,
+  "provider": "dramawave",
+  "dramaId": "example-series",
+  "episode": 1,
+  "streamUrl": "https://.../index.m3u8",
+  "format": "HLS",
+  "subtitles": [
+    { "language": "en", "label": "English", "url": "https://.../en.vtt" }
+  ]
+}
+```
+
+`language` is the catalogue a series was listed in. Dubbed versions carry their dub language; many non-English catalogues play the original video with local subtitles. Use `lang=en` to keep only English catalogues.
+
+Errors use the same shape on every endpoint: `{ "status": false, "error": "...", "code": 404 }`.
+
+## Examples
+
+| Language | File |
+|---|---|
+| JavaScript (Node 18+ or browser) | [examples/javascript/dramaapi.mjs](examples/javascript/dramaapi.mjs) |
+| Python 3 | [examples/python/dramaapi.py](examples/python/dramaapi.py) |
+| PHP | [examples/php/dramaapi.php](examples/php/dramaapi.php) |
+| cURL | [examples/curl/dramaapi.sh](examples/curl/dramaapi.sh) |
+
+Each example searches a provider, lists the episodes of the first result and prints the stream URL of episode 1.
+
+## Providers
+
+| Provider | Slug | Series | Episodes |
+|---|---|---:|---:|
+| [DramaBox](https://dramaapi.live/providers/dramabox) | `dramabox` | 25,134 | 1,562,430 |
+| [MoboReels](https://dramaapi.live/providers/moboreels) | `moboreels` | 23,403 | 1,144,563 |
+| [PineDrama](https://dramaapi.live/providers/pinadrama) | `pinadrama` | 19,587 | 1,084,765 |
+| [Vigloo](https://dramaapi.live/providers/vigloo) | `vigloo` | 8,659 | 33,268 |
+| [NetShort](https://dramaapi.live/providers/netshort2) | `netshort2` | 7,840 | 367,034 |
+| [GoodShort](https://dramaapi.live/providers/goodshort) | `goodshort` | 6,663 | 370,622 |
+| [HappyShort](https://dramaapi.live/providers/happyshort) | `happyshort` | 4,472 | 323,553 |
+| [JoyReels](https://dramaapi.live/providers/joyreels) | `joyreels` | 3,057 | 160,748 |
+| [KalosTV](https://dramaapi.live/providers/kalostv) | `kalostv` | 1,718 | 108,228 |
+| [DramaWave](https://dramaapi.live/providers/dramawave) | `dramawave` | 1,220 | 66,913 |
+| [ReelShort](https://dramaapi.live/providers/reelshort) | `reelshort` | 1,146 | 64,603 |
+| [FlickReels](https://dramaapi.live/providers/flickreels) | `flickreels` | 466 | 20,475 |
+| [RaptDrama](https://dramaapi.live/providers/raptdrama) | `raptdrama` | 379 | 17,405 |
+| [ShortMax](https://dramaapi.live/providers/shortmax) | `shortmax` | 347 | 18,076 |
+| [DramaNova](https://dramaapi.live/providers/dramanova) | `dramanova` | 169 | 7,691 |
+| [FlexTV](https://dramaapi.live/providers/flextv) | `flextv` | 148 | 8,690 |
+| [WeTV](https://dramaapi.live/providers/wetv) | `wetv` | 78 | 1,645 |
+| [Velolo](https://dramaapi.live/providers/velolo) | `velolo` | 64 | 4,784 |
+| [ReelBuzz](https://dramaapi.live/providers/reelbuzz) | `reelbuzz` | 19 | 1,516 |
+| [BonusTV](https://dramaapi.live/providers/bonustv) | `bonustv` | 1 | 79 |
+
+Live counts: https://dramaapi.live/api/status
+
+## Pricing
+
+| Plan | Price | Requests |
+|---|---|---|
+| Trial | Free for 3 days | 1,000 |
+| Pro | $50 / month | 500,000 / month |
+| Business | $99 / month | 5,000,000 / month |
+
+Paid with USDT (TRC-20), TRX or LTC. Details: https://dramaapi.live/#pricing
+
+## License
+
+The example code in this repository is MIT licensed. DramaAPI is an independent service and is not affiliated with the platforms it indexes.
