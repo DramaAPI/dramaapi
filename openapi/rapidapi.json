@@ -1,0 +1,891 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "DramaAPI",
+    "version": "1.0.0",
+    "description": "One REST API for 20 short-drama platforms (DramaBox, ReelShort, ShortMax, GoodShort, DramaWave, MoboReels and more): search 173,969 series, list episodes and get playable HLS/MP4 stream URLs with subtitles. Every provider returns the same JSON shape.\n\nDocs: https://dramaapi.live/docs",
+    "contact": {
+      "name": "DramaAPI",
+      "url": "https://dramaapi.live",
+      "email": "hello@dramaapi.live"
+    }
+  },
+  "externalDocs": {
+    "description": "Full documentation",
+    "url": "https://dramaapi.live/docs"
+  },
+  "servers": [
+    {
+      "url": "https://dramaapi.live"
+    }
+  ],
+  "tags": [
+    {
+      "name": "Search"
+    },
+    {
+      "name": "Catalogue"
+    },
+    {
+      "name": "Playback"
+    },
+    {
+      "name": "Meta"
+    }
+  ],
+  "paths": {
+    "/api/status": {
+      "get": {
+        "summary": "Service status",
+        "operationId": "service_status",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials"
+          },
+          "404": {
+            "description": "Unknown provider or series"
+          },
+          "429": {
+            "description": "Quota used up"
+          }
+        },
+        "tags": [
+          "Meta"
+        ],
+        "description": "Every provider with its series and episode counts. Use it to discover provider slugs."
+      }
+    },
+    "/api/providers": {
+      "get": {
+        "summary": "List providers",
+        "operationId": "list_providers",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials"
+          },
+          "404": {
+            "description": "Unknown provider or series"
+          },
+          "429": {
+            "description": "Quota used up"
+          }
+        },
+        "tags": [
+          "Meta"
+        ],
+        "description": "Provider slugs and display names accepted in the `{provider}` path segment."
+      }
+    },
+    "/api/v1/search": {
+      "get": {
+        "summary": "Search all providers",
+        "description": "Search every provider at once. Each result carries its `provider` and `id`, ready for the play endpoint.",
+        "operationId": "search_all_providers",
+        "parameters": [
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Title or part of it",
+              "title": "Keyword"
+            },
+            "description": "Title or part of it",
+            "example": "billionaire"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Only this catalogue language (en, es, tr …)",
+              "title": "Lang",
+              "type": "string",
+              "nullable": true
+            },
+            "description": "Only this catalogue language (en, es, tr …)",
+            "example": "en"
+          },
+          {
+            "name": "provider",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Comma-separated providers to limit the search",
+              "title": "Provider",
+              "type": "string",
+              "nullable": true
+            },
+            "description": "Comma-separated providers to limit the search"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": true,
+                  "keyword": "billionaire",
+                  "lang": "en",
+                  "page": 1,
+                  "hasMore": true,
+                  "totalResults": 259,
+                  "results": [
+                    {
+                      "id": "rs-billionaire-s-return",
+                      "title": "Billionaire's Return",
+                      "description": "…",
+                      "thumbnail": "https://…/cover.jpg",
+                      "totalEpisodes": 69,
+                      "language": "en",
+                      "provider": "reelshort",
+                      "genres": [
+                        "Revenge"
+                      ],
+                      "tags": []
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials"
+          },
+          "404": {
+            "description": "Unknown provider or series"
+          },
+          "429": {
+            "description": "Quota used up"
+          }
+        },
+        "tags": [
+          "Search"
+        ]
+      }
+    },
+    "/{provider}/api/v1/search": {
+      "get": {
+        "summary": "Search one provider",
+        "operationId": "search_one_provider",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bonustv",
+                "dramabox",
+                "dramanova",
+                "dramawave",
+                "flextv",
+                "flickreels",
+                "goodshort",
+                "happyshort",
+                "joyreels",
+                "kalostv",
+                "moboreels",
+                "netshort2",
+                "pinadrama",
+                "raptdrama",
+                "reelbuzz",
+                "reelshort",
+                "shortmax",
+                "velolo",
+                "vigloo",
+                "wetv"
+              ]
+            },
+            "description": "Provider slug",
+            "example": "reelshort"
+          },
+          {
+            "name": "keyword",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "title": "Keyword"
+            },
+            "example": "billionaire"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Only this catalogue language (en, es, tr …)",
+              "title": "Lang",
+              "type": "string",
+              "nullable": true
+            },
+            "description": "Only this catalogue language (en, es, tr …)",
+            "example": "en"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": true,
+                  "keyword": "billionaire",
+                  "lang": "en",
+                  "page": 1,
+                  "hasMore": true,
+                  "totalResults": 259,
+                  "results": [
+                    {
+                      "id": "rs-billionaire-s-return",
+                      "title": "Billionaire's Return",
+                      "description": "…",
+                      "thumbnail": "https://…/cover.jpg",
+                      "totalEpisodes": 69,
+                      "language": "en",
+                      "provider": "reelshort",
+                      "genres": [
+                        "Revenge"
+                      ],
+                      "tags": []
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials"
+          },
+          "404": {
+            "description": "Unknown provider or series"
+          },
+          "429": {
+            "description": "Quota used up"
+          }
+        },
+        "tags": [
+          "Search"
+        ],
+        "description": "Search a single provider's catalogue by title."
+      }
+    },
+    "/{provider}/api/v1/home": {
+      "get": {
+        "summary": "Browse catalogue",
+        "operationId": "browse_catalogue",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bonustv",
+                "dramabox",
+                "dramanova",
+                "dramawave",
+                "flextv",
+                "flickreels",
+                "goodshort",
+                "happyshort",
+                "joyreels",
+                "kalostv",
+                "moboreels",
+                "netshort2",
+                "pinadrama",
+                "raptdrama",
+                "reelbuzz",
+                "reelshort",
+                "shortmax",
+                "velolo",
+                "vigloo",
+                "wetv"
+              ]
+            },
+            "description": "Provider slug",
+            "example": "reelshort"
+          },
+          {
+            "name": "lang",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "description": "Language code (en, ko, tr …)",
+              "title": "Lang",
+              "type": "string",
+              "nullable": true
+            },
+            "description": "Language code (en, ko, tr …)",
+            "example": "en"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials"
+          },
+          "404": {
+            "description": "Unknown provider or series"
+          },
+          "429": {
+            "description": "Quota used up"
+          }
+        },
+        "tags": [
+          "Catalogue"
+        ],
+        "description": "Page through a provider's catalogue, optionally filtered by language."
+      }
+    },
+    "/{provider}/api/v1/detail/{series_id}": {
+      "get": {
+        "summary": "Series details",
+        "operationId": "series_details",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bonustv",
+                "dramabox",
+                "dramanova",
+                "dramawave",
+                "flextv",
+                "flickreels",
+                "goodshort",
+                "happyshort",
+                "joyreels",
+                "kalostv",
+                "moboreels",
+                "netshort2",
+                "pinadrama",
+                "raptdrama",
+                "reelbuzz",
+                "reelshort",
+                "shortmax",
+                "velolo",
+                "vigloo",
+                "wetv"
+              ]
+            },
+            "description": "Provider slug",
+            "example": "reelshort"
+          },
+          {
+            "name": "series_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Series Id"
+            },
+            "example": "rs-billionaire-s-return"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials"
+          },
+          "404": {
+            "description": "Unknown provider or series"
+          },
+          "429": {
+            "description": "Quota used up"
+          }
+        },
+        "tags": [
+          "Catalogue"
+        ],
+        "description": "Title, cover, description, genres, language and episode count of one series."
+      }
+    },
+    "/{provider}/api/v1/episodes/{series_id}": {
+      "get": {
+        "summary": "Episode list",
+        "operationId": "episode_list",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bonustv",
+                "dramabox",
+                "dramanova",
+                "dramawave",
+                "flextv",
+                "flickreels",
+                "goodshort",
+                "happyshort",
+                "joyreels",
+                "kalostv",
+                "moboreels",
+                "netshort2",
+                "pinadrama",
+                "raptdrama",
+                "reelbuzz",
+                "reelshort",
+                "shortmax",
+                "velolo",
+                "vigloo",
+                "wetv"
+              ]
+            },
+            "description": "Provider slug",
+            "example": "reelshort"
+          },
+          {
+            "name": "series_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Series Id"
+            },
+            "example": "rs-billionaire-s-return"
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "default": 1,
+              "title": "Page"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 500,
+              "minimum": 1,
+              "default": 100,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": true,
+                  "provider": "reelshort",
+                  "dramaId": "rs-billionaire-s-return",
+                  "totalEpisodes": 69,
+                  "page": 1,
+                  "hasMore": false,
+                  "episodes": [
+                    {
+                      "number": 1,
+                      "season": 1,
+                      "title": "Episode 1",
+                      "locked": false
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials"
+          },
+          "404": {
+            "description": "Unknown provider or series"
+          },
+          "429": {
+            "description": "Quota used up"
+          }
+        },
+        "tags": [
+          "Catalogue"
+        ],
+        "description": "Episode numbers and titles. Use `page` and `hasMore` for long series."
+      }
+    },
+    "/{provider}/api/v1/play/{series_id}/{ep}": {
+      "get": {
+        "summary": "Stream URL",
+        "operationId": "stream_url",
+        "parameters": [
+          {
+            "name": "provider",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "bonustv",
+                "dramabox",
+                "dramanova",
+                "dramawave",
+                "flextv",
+                "flickreels",
+                "goodshort",
+                "happyshort",
+                "joyreels",
+                "kalostv",
+                "moboreels",
+                "netshort2",
+                "pinadrama",
+                "raptdrama",
+                "reelbuzz",
+                "reelshort",
+                "shortmax",
+                "velolo",
+                "vigloo",
+                "wetv"
+              ]
+            },
+            "description": "Provider slug",
+            "example": "reelshort"
+          },
+          {
+            "name": "series_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Series Id"
+            },
+            "example": "rs-billionaire-s-return"
+          },
+          {
+            "name": "ep",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "title": "Ep"
+            },
+            "example": 1
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object"
+                },
+                "example": {
+                  "status": true,
+                  "provider": "reelshort",
+                  "dramaId": "rs-billionaire-s-return",
+                  "episode": 1,
+                  "streamUrl": "https://…/playlist.m3u8",
+                  "format": "HLS",
+                  "subtitles": [
+                    {
+                      "language": "en",
+                      "label": "English",
+                      "url": "https://…/en.vtt"
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Missing or invalid credentials"
+          },
+          "404": {
+            "description": "Unknown provider or series"
+          },
+          "429": {
+            "description": "Quota used up"
+          },
+          "503": {
+            "description": "Episode not playable on the source"
+          }
+        },
+        "tags": [
+          "Playback"
+        ],
+        "description": "`streamUrl` and `format` (HLS or MP4) for one episode, plus `subtitles` when available. URLs are often signed for about an hour; request again instead of caching. Returns 503 when the episode is locked or removed on the source."
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "ContactIn": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "title": "Email"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "default": ""
+          },
+          "website": {
+            "type": "string",
+            "title": "Website",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "message"
+        ],
+        "title": "ContactIn"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "KeysRequest": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token"
+        ],
+        "title": "KeysRequest"
+      },
+      "OrderRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "plan": {
+            "type": "string",
+            "enum": [
+              "pro",
+              "business"
+            ],
+            "title": "Plan"
+          },
+          "network": {
+            "type": "string",
+            "enum": [
+              "usdt",
+              "trx",
+              "ltc"
+            ],
+            "title": "Network"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "plan",
+          "network"
+        ],
+        "title": "OrderRequest"
+      },
+      "RegisterRequest": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "title": "RegisterRequest"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      },
+      "VerifyRequest": {
+        "properties": {
+          "token": {
+            "type": "string",
+            "title": "Token"
+          }
+        },
+        "type": "object",
+        "required": [
+          "token"
+        ],
+        "title": "VerifyRequest"
+      }
+    }
+  }
+}

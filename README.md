@@ -49,6 +49,8 @@ Example `play` response:
 
 `language` is the catalogue a series was listed in. Dubbed versions carry their dub language; many non-English catalogues play the original video with local subtitles. Use `lang=en` to keep only English catalogues.
 
+OpenAPI 3 spec: [openapi/dramaapi.json](openapi/dramaapi.json) (import into Postman, Insomnia or a code generator). Regenerate with `python3 openapi/build.py`.
+
 Errors use the same shape on every endpoint: `{ "status": false, "error": "...", "code": 404 }`.
 
 ## SDKs
