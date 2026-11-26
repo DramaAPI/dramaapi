@@ -2,7 +2,7 @@
 
 **One REST API for short-drama platforms:** DramaBox, ReelShort, ShortMax, GoodShort, DramaWave, MoboReels, NetShort, FlickReels and more. Search series, list episodes and get playable stream URLs with subtitles, all with the same JSON shape on every provider.
 
-**Website and docs:** https://dramaapi.live · **Free key:** https://dramaapi.live/register
+**Website:** https://dramaapi.live · **Docs:** https://dramaapi.live/docs · **Free key:** https://dramaapi.live/register
 
 ```bash
 # search every platform at once, English catalogues only
@@ -51,6 +51,39 @@ Example `play` response:
 
 Errors use the same shape on every endpoint: `{ "status": false, "error": "...", "code": 404 }`.
 
+## SDKs
+
+Zero-dependency clients with the same methods in both languages: `search`, `home`, `detail`, `episodes`, `iterEpisodes`, `play`.
+
+| Language | Install | Source |
+|---|---|---|
+| Python 3.8+ | see below | [python/](python/) |
+| JavaScript / TypeScript (Node 18+, browser) | see below | [js/](js/) |
+
+> PyPI and npm releases are on the way. Until then, install straight from the
+> [GitHub release](https://github.com/DramaAPI/dramaapi/releases/latest):
+
+```bash
+pip install https://github.com/DramaAPI/dramaapi/releases/download/v0.1.0/dramaapi-0.1.0-py3-none-any.whl
+npm install https://github.com/DramaAPI/dramaapi/releases/download/v0.1.0/dramaapi-0.1.0.tgz
+```
+
+```python
+from dramaapi import DramaAPI
+
+api = DramaAPI("YOUR_KEY")
+hit = api.search("billionaire", lang="en")["results"][0]
+print(api.play(hit["provider"], hit["id"], 1)["streamUrl"])
+```
+
+```js
+import { DramaAPI } from "dramaapi";
+
+const api = new DramaAPI("YOUR_KEY");
+const { results: [hit] } = await api.search("billionaire", { lang: "en" });
+console.log((await api.play(hit.provider, hit.id, 1)).streamUrl);
+```
+
 ## Examples
 
 | Language | File |
@@ -66,28 +99,28 @@ Each example searches a provider, lists the episodes of the first result and pri
 
 | Provider | Slug | Series | Episodes |
 |---|---|---:|---:|
+| [ReelShort](https://dramaapi.live/providers/reelshort) | `reelshort` | 52,445 | 2,529,373 |
 | [DramaBox](https://dramaapi.live/providers/dramabox) | `dramabox` | 25,134 | 1,562,430 |
-| [MoboReels](https://dramaapi.live/providers/moboreels) | `moboreels` | 23,403 | 1,144,563 |
+| [MoboReels](https://dramaapi.live/providers/moboreels) | `moboreels` | 23,414 | 1,145,040 |
 | [PineDrama](https://dramaapi.live/providers/pinadrama) | `pinadrama` | 19,587 | 1,084,765 |
+| [NetShort](https://dramaapi.live/providers/netshort2) | `netshort2` | 15,839 | 717,744 |
 | [Vigloo](https://dramaapi.live/providers/vigloo) | `vigloo` | 8,659 | 33,268 |
-| [NetShort](https://dramaapi.live/providers/netshort2) | `netshort2` | 7,840 | 367,034 |
+| [ShortMax](https://dramaapi.live/providers/shortmax) | `shortmax` | 8,320 | 18,237 |
 | [GoodShort](https://dramaapi.live/providers/goodshort) | `goodshort` | 6,663 | 370,622 |
 | [HappyShort](https://dramaapi.live/providers/happyshort) | `happyshort` | 4,472 | 323,553 |
 | [JoyReels](https://dramaapi.live/providers/joyreels) | `joyreels` | 3,057 | 160,748 |
 | [KalosTV](https://dramaapi.live/providers/kalostv) | `kalostv` | 1,718 | 108,228 |
-| [DramaWave](https://dramaapi.live/providers/dramawave) | `dramawave` | 1,220 | 66,913 |
-| [ReelShort](https://dramaapi.live/providers/reelshort) | `reelshort` | 1,146 | 64,603 |
-| [FlickReels](https://dramaapi.live/providers/flickreels) | `flickreels` | 466 | 20,475 |
+| [BonusTV](https://dramaapi.live/providers/bonustv) | `bonustv` | 1,656 | 79 |
+| [DramaWave](https://dramaapi.live/providers/dramawave) | `dramawave` | 1,435 | 68,998 |
+| [FlickReels](https://dramaapi.live/providers/flickreels) | `flickreels` | 713 | 31,873 |
 | [RaptDrama](https://dramaapi.live/providers/raptdrama) | `raptdrama` | 379 | 17,405 |
-| [ShortMax](https://dramaapi.live/providers/shortmax) | `shortmax` | 347 | 18,076 |
 | [DramaNova](https://dramaapi.live/providers/dramanova) | `dramanova` | 169 | 7,691 |
 | [FlexTV](https://dramaapi.live/providers/flextv) | `flextv` | 148 | 8,690 |
 | [WeTV](https://dramaapi.live/providers/wetv) | `wetv` | 78 | 1,645 |
 | [Velolo](https://dramaapi.live/providers/velolo) | `velolo` | 64 | 4,784 |
 | [ReelBuzz](https://dramaapi.live/providers/reelbuzz) | `reelbuzz` | 19 | 1,516 |
-| [BonusTV](https://dramaapi.live/providers/bonustv) | `bonustv` | 1 | 79 |
 
-Live counts: https://dramaapi.live/api/status
+173,969 series and 8,196,689 episodes in total. Live counts: https://dramaapi.live/api/status
 
 ## Pricing
 

@@ -1,0 +1,21 @@
+{
+  "name": "dramaapi",
+  "version": "0.1.0",
+  "description": "JavaScript client for DramaAPI: search 20+ short-drama platforms (DramaBox, ReelShort, ShortMax, GoodShort…), list episodes and get stream URLs.",
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": { "types": "./index.d.ts", "default": "./index.js" }
+  },
+  "files": ["index.js", "index.d.ts", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": { "test": "node --test test/*.test.mjs" },
+  "keywords": ["drama", "short-drama", "api", "reelshort", "dramabox", "shortmax", "goodshort", "streaming", "hls", "sdk"],
+  "homepage": "https://dramaapi.live/docs",
+  "repository": { "type": "git", "url": "git+https://github.com/DramaAPI/dramaapi.git", "directory": "js" },
+  "bugs": { "url": "https://github.com/DramaAPI/dramaapi/issues" },
+  "author": "DramaAPI",
+  "license": "MIT",
+  "sideEffects": false
+}
