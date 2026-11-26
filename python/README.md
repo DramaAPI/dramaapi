@@ -39,6 +39,6 @@ except DramaAPIError as e:
 
 Errors raise `DramaAPIError` with `.code` (401 bad key, 404 unknown series, 429 quota used, 503 not playable). Stream URLs are often signed for about an hour, so call `play()` again rather than storing them.
 
-Free 3-day key: https://dramaapi.live/register · Full reference: https://dramaapi.live/docs
+Free 7-day key: https://dramaapi.live/register · Full reference: https://dramaapi.live/docs
 
 MIT licensed.

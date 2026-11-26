@@ -15,7 +15,7 @@ curl -H "X-API-Key: YOUR_KEY" "https://dramaapi.live/api/v1/search?keyword=billi
 - **Search, series details, episode lists and stream URLs** (HLS or MP4) as JSON.
 - **Subtitles** as WebVTT files per language where the provider has them (DramaWave up to 31 languages, WeTV, DramaNova, MoboReels).
 - **Many languages:** English, Spanish, Portuguese, Indonesian, Thai, Korean, Japanese, Arabic, Turkish and more.
-- **Free 3-day trial key** with 1,000 requests. Paid plans from $50 a month.
+- **Free 7-day trial key** with 1,000 requests. Paid plans from $15 a month.
 
 ## Endpoints
 
@@ -125,9 +125,10 @@ Each example searches a provider, lists the episodes of the first result and pri
 
 | Plan | Price | Requests |
 |---|---|---|
-| Trial | Free for 3 days | 1,000 |
-| Pro | $50 / month | 500,000 / month |
-| Business | $99 / month | 5,000,000 / month |
+| Trial | Free for 7 days | 1,000 |
+| Starter | $15 / month | 200,000 / month |
+| Pro | $50 / month | 1,000,000 / month |
+| Business | $99 / month | 10,000,000 / month |
 
 Paid with USDT (TRC-20), TRX or LTC. Details: https://dramaapi.live/#pricing
 
