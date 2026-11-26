@@ -2,11 +2,8 @@
 
 JavaScript client for [DramaAPI](https://dramaapi.live): one REST API for 20+ short-drama platforms (DramaBox, ReelShort, ShortMax, GoodShort, DramaWave, MoboReels and more). Zero dependencies, Node 18+ or any browser with `fetch`, TypeScript types included.
 
-> PyPI and npm releases are on the way. Until then, install straight from the
-> [GitHub release](https://github.com/DramaAPI/dramaapi/releases/latest):
-
 ```bash
-npm install https://github.com/DramaAPI/dramaapi/releases/download/v0.1.0/dramaapi-0.1.0.tgz
+npm install dramaapi
 ```
 
 ```js

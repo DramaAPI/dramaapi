@@ -57,15 +57,12 @@ Zero-dependency clients with the same methods in both languages: `search`, `home
 
 | Language | Install | Source |
 |---|---|---|
-| Python 3.8+ | see below | [python/](python/) |
-| JavaScript / TypeScript (Node 18+, browser) | see below | [js/](js/) |
-
-> PyPI and npm releases are on the way. Until then, install straight from the
-> [GitHub release](https://github.com/DramaAPI/dramaapi/releases/latest):
+| Python 3.8+ | `pip install dramaapi` · [PyPI](https://pypi.org/project/dramaapi/) | [python/](python/) |
+| JavaScript / TypeScript (Node 18+, browser) | `npm install dramaapi` · [npm](https://www.npmjs.com/package/dramaapi) | [js/](js/) |
 
 ```bash
-pip install https://github.com/DramaAPI/dramaapi/releases/download/v0.1.0/dramaapi-0.1.0-py3-none-any.whl
-npm install https://github.com/DramaAPI/dramaapi/releases/download/v0.1.0/dramaapi-0.1.0.tgz
+pip install dramaapi
+npm install dramaapi
 ```
 
 ```python

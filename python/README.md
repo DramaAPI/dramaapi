@@ -2,11 +2,8 @@
 
 Python client for [DramaAPI](https://dramaapi.live): one REST API for 20+ short-drama platforms (DramaBox, ReelShort, ShortMax, GoodShort, DramaWave, MoboReels and more). No dependencies beyond the standard library.
 
-> PyPI and npm releases are on the way. Until then, install straight from the
-> [GitHub release](https://github.com/DramaAPI/dramaapi/releases/latest):
-
 ```bash
-pip install https://github.com/DramaAPI/dramaapi/releases/download/v0.1.0/dramaapi-0.1.0-py3-none-any.whl
+pip install dramaapi
 ```
 
 ```python
