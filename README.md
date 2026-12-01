@@ -94,32 +94,43 @@ console.log((await api.play(hit.provider, hit.id, 1)).streamUrl);
 
 Each example searches a provider, lists the episodes of the first result and prints the stream URL of episode 1.
 
+## Guides
+
+Step-by-step tutorials on the docs site:
+
+- [Short Drama API Quickstart](https://dramaapi.live/guides/quickstart) — from a free key to your first stream URL with curl, Python and JS.
+- [Using the Short Drama API in Python](https://dramaapi.live/guides/python) — SDK and plain `requests`, pagination, HLS/MP4 URLs, subtitles, error handling.
+- [How to Get Short-Drama Stream URLs (HLS & MP4)](https://dramaapi.live/guides/stream-urls) — the `play` endpoint, player integration, expiring links, WebVTT subtitles.
+- [Search Every Short-Drama Platform With One API Call](https://dramaapi.live/guides/search-all-providers) — the global search endpoint and when to scope to one provider.
+
+All guides: https://dramaapi.live/guides
+
 ## Providers
 
 | Provider | Slug | Series | Episodes |
 |---|---|---:|---:|
 | [ReelShort](https://dramaapi.live/providers/reelshort) | `reelshort` | 52,445 | 2,529,373 |
-| [DramaBox](https://dramaapi.live/providers/dramabox) | `dramabox` | 25,134 | 1,562,430 |
+| [DramaBox](https://dramaapi.live/providers/dramabox) | `dramabox` | 25,133 | 1,562,376 |
 | [MoboReels](https://dramaapi.live/providers/moboreels) | `moboreels` | 23,414 | 1,145,040 |
-| [PineDrama](https://dramaapi.live/providers/pinadrama) | `pinadrama` | 19,587 | 1,084,765 |
 | [NetShort](https://dramaapi.live/providers/netshort2) | `netshort2` | 15,839 | 717,744 |
 | [Vigloo](https://dramaapi.live/providers/vigloo) | `vigloo` | 8,659 | 33,268 |
-| [ShortMax](https://dramaapi.live/providers/shortmax) | `shortmax` | 8,320 | 18,237 |
+| [ShortMax](https://dramaapi.live/providers/shortmax) | `shortmax` | 8,320 | 401,102 |
 | [GoodShort](https://dramaapi.live/providers/goodshort) | `goodshort` | 6,663 | 370,622 |
 | [HappyShort](https://dramaapi.live/providers/happyshort) | `happyshort` | 4,472 | 323,553 |
-| [JoyReels](https://dramaapi.live/providers/joyreels) | `joyreels` | 3,057 | 160,748 |
+| [JoyReels](https://dramaapi.live/providers/joyreels) | `joyreels` | 3,056 | 160,710 |
 | [KalosTV](https://dramaapi.live/providers/kalostv) | `kalostv` | 1,718 | 108,228 |
 | [BonusTV](https://dramaapi.live/providers/bonustv) | `bonustv` | 1,656 | 79 |
-| [DramaWave](https://dramaapi.live/providers/dramawave) | `dramawave` | 1,435 | 68,998 |
+| [DramaWave](https://dramaapi.live/providers/dramawave) | `dramawave` | 716 | 33,982 |
 | [FlickReels](https://dramaapi.live/providers/flickreels) | `flickreels` | 713 | 31,873 |
 | [RaptDrama](https://dramaapi.live/providers/raptdrama) | `raptdrama` | 379 | 17,405 |
-| [DramaNova](https://dramaapi.live/providers/dramanova) | `dramanova` | 169 | 7,691 |
+| [DramaNova](https://dramaapi.live/providers/dramanova) | `dramanova` | 255 | 13,331 |
+| [PineDrama](https://dramaapi.live/providers/pinadrama) | `pinadrama` | 250 | 13,912 |
 | [FlexTV](https://dramaapi.live/providers/flextv) | `flextv` | 148 | 8,690 |
 | [WeTV](https://dramaapi.live/providers/wetv) | `wetv` | 78 | 1,645 |
 | [Velolo](https://dramaapi.live/providers/velolo) | `velolo` | 64 | 4,784 |
 | [ReelBuzz](https://dramaapi.live/providers/reelbuzz) | `reelbuzz` | 19 | 1,516 |
 
-173,969 series and 8,196,689 episodes in total. Live counts: https://dramaapi.live/api/status
+153,997 series and 7,479,233 episodes in total. Live counts: https://dramaapi.live/api/status
 
 ## Pricing
 
