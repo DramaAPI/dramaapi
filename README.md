@@ -4,6 +4,8 @@
 
 **Website:** https://dramaapi.live · **Docs:** https://dramaapi.live/docs · **Free key:** https://dramaapi.live/register
 
+**Live demo:** [DramaFlix](https://dramaflix.tv) is a full consumer streaming site with search, 150K+ titles, HLS playback and subtitles, built end to end on this API.
+
 ```bash
 # search every platform at once, English catalogues only
 curl -H "X-API-Key: YOUR_KEY" "https://dramaapi.live/api/v1/search?keyword=billionaire&lang=en"
@@ -11,11 +13,11 @@ curl -H "X-API-Key: YOUR_KEY" "https://dramaapi.live/api/v1/search?keyword=billi
 
 ## Features
 
-- **20+ providers** behind one interface. Switching platforms means changing one word in the path.
+- **24+ providers** behind one interface. Switching platforms means changing one word in the path.
 - **Search, series details, episode lists and stream URLs** (HLS or MP4) as JSON.
 - **Subtitles** as WebVTT files per language where the provider has them (DramaWave up to 31 languages, WeTV, DramaNova, MoboReels).
 - **Many languages:** English, Spanish, Portuguese, Indonesian, Thai, Korean, Japanese, Arabic, Turkish and more.
-- **Free 7-day trial key** with 1,000 requests. Paid plans from $15 a month.
+- **Free 7-day trial key** with 1,000 requests a day. Paid plans from $15 a month, up to 10M requests a day.
 
 ## Endpoints
 
@@ -136,10 +138,10 @@ All guides: https://dramaapi.live/guides
 
 | Plan | Price | Requests |
 |---|---|---|
-| Trial | Free for 7 days | 1,000 |
-| Starter | $15 / month | 200,000 / month |
-| Pro | $50 / month | 1,000,000 / month |
-| Business | $99 / month | 10,000,000 / month |
+| Trial | Free for 7 days | 1,000 / day |
+| Starter | $15 / month | 200,000 / day |
+| Pro | $50 / month | 1,000,000 / day |
+| Business | $99 / month | 10,000,000 / day |
 
 Paid with USDT (TRC-20), TRX or LTC. Details: https://dramaapi.live/#pricing
 
