@@ -13,7 +13,7 @@ curl -H "X-API-Key: YOUR_KEY" "https://dramaapi.live/api/v1/search?keyword=billi
 
 ## Features
 
-- **24+ providers** behind one interface. Switching platforms means changing one word in the path.
+- **20 providers** behind one interface. Switching platforms means changing one word in the path.
 - **Search, series details, episode lists and stream URLs** (HLS or MP4) as JSON.
 - **Subtitles** as WebVTT files per language where the provider has them (DramaWave up to 31 languages, WeTV, DramaNova, MoboReels).
 - **Many languages:** English, Spanish, Portuguese, Indonesian, Thai, Korean, Japanese, Arabic, Turkish and more.
@@ -116,13 +116,13 @@ All guides: https://dramaapi.live/guides
 | [MoboReels](https://dramaapi.live/providers/moboreels) | `moboreels` | 23,414 | 1,145,040 |
 | [NetShort](https://dramaapi.live/providers/netshort2) | `netshort2` | 15,839 | 717,744 |
 | [Vigloo](https://dramaapi.live/providers/vigloo) | `vigloo` | 8,659 | 33,268 |
-| [ShortMax](https://dramaapi.live/providers/shortmax) | `shortmax` | 8,320 | 401,102 |
+| [ShortMax](https://dramaapi.live/providers/shortmax) | `shortmax` | 8,199 | 394,702 |
 | [GoodShort](https://dramaapi.live/providers/goodshort) | `goodshort` | 6,663 | 370,622 |
 | [HappyShort](https://dramaapi.live/providers/happyshort) | `happyshort` | 4,472 | 323,553 |
 | [JoyReels](https://dramaapi.live/providers/joyreels) | `joyreels` | 3,056 | 160,710 |
 | [KalosTV](https://dramaapi.live/providers/kalostv) | `kalostv` | 1,718 | 108,228 |
 | [BonusTV](https://dramaapi.live/providers/bonustv) | `bonustv` | 1,656 | 79 |
-| [DramaWave](https://dramaapi.live/providers/dramawave) | `dramawave` | 716 | 33,982 |
+| [DramaWave](https://dramaapi.live/providers/dramawave) | `dramawave` | 777 | 38,078 |
 | [FlickReels](https://dramaapi.live/providers/flickreels) | `flickreels` | 713 | 31,873 |
 | [RaptDrama](https://dramaapi.live/providers/raptdrama) | `raptdrama` | 379 | 17,405 |
 | [DramaNova](https://dramaapi.live/providers/dramanova) | `dramanova` | 255 | 13,331 |
@@ -132,7 +132,7 @@ All guides: https://dramaapi.live/guides
 | [Velolo](https://dramaapi.live/providers/velolo) | `velolo` | 64 | 4,784 |
 | [ReelBuzz](https://dramaapi.live/providers/reelbuzz) | `reelbuzz` | 19 | 1,516 |
 
-153,997 series and 7,479,233 episodes in total. Live counts: https://dramaapi.live/api/status
+153,937 series and 7,476,929 episodes in total. Live counts: https://dramaapi.live/api/status
 
 ## Pricing
 
