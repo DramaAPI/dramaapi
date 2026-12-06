@@ -4,7 +4,8 @@
 
 **Website:** https://dramaapi.live · **Docs:** https://dramaapi.live/docs · **Free key:** https://dramaapi.live/register
 
-**Live demo:** [DramaFlix](https://dramaflix.tv) is a full consumer streaming site with search, 150K+ titles, HLS playback and subtitles, built end to end on this API.
+> ### 🎬 New: [DramaFlix](https://dramaflix.tv) — a full streaming site built entirely on DramaAPI
+> We shipped **[DramaFlix.tv](https://dramaflix.tv)**, a complete consumer streaming site powered end to end by this API — 150K+ short dramas from every provider, global search, HLS playback with subtitles, in 20+ languages, with free accounts and VIP. It's a live, working proof that one DramaAPI key is enough to run a real product. See the [DramaFlix section](#dramaflix--a-full-streaming-site-on-one-api) below.
 
 ```bash
 # search every platform at once, English catalogues only
@@ -18,6 +19,17 @@ curl -H "X-API-Key: YOUR_KEY" "https://dramaapi.live/api/v1/search?keyword=billi
 - **Subtitles** as WebVTT files per language where the provider has them (DramaWave up to 31 languages, WeTV, DramaNova, MoboReels).
 - **Many languages:** English, Spanish, Portuguese, Indonesian, Thai, Korean, Japanese, Arabic, Turkish and more.
 - **Free 7-day trial key** with 1,000 requests a day. Paid plans from $15 a month, up to 10M requests a day.
+
+## DramaFlix — a full streaming site on one API
+
+**[DramaFlix.tv](https://dramaflix.tv)** is our own consumer streaming site, built from the ground up on DramaAPI. Nothing is scraped or stored separately — every title, episode list and stream URL it shows comes straight from the endpoints documented here. It's both a showcase and the clearest answer to "what can I build with this?"
+
+- **150K+ short dramas** from 20 providers in one catalogue, with global search across all of them.
+- **In-browser playback:** HLS streaming with per-language WebVTT subtitles, continue-watching and episode progress.
+- **20+ interface languages** with localised catalogues, categories and search.
+- **Free viewer accounts and VIP**, responsive on phone, tablet and desktop.
+
+If you're evaluating the API, [open DramaFlix](https://dramaflix.tv) — everything you see there is a few `search` / `episodes` / `play` calls away in your own app.
 
 ## Endpoints
 
