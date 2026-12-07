@@ -134,17 +134,17 @@ All guides: https://dramaapi.live/guides
 | [JoyReels](https://dramaapi.live/providers/joyreels) | `joyreels` | 3,056 | 160,710 |
 | [KalosTV](https://dramaapi.live/providers/kalostv) | `kalostv` | 1,718 | 108,228 |
 | [BonusTV](https://dramaapi.live/providers/bonustv) | `bonustv` | 1,656 | 79 |
-| [DramaWave](https://dramaapi.live/providers/dramawave) | `dramawave` | 777 | 38,078 |
+| [DramaWave](https://dramaapi.live/providers/dramawave) | `dramawave` | 786 | 38,640 |
 | [FlickReels](https://dramaapi.live/providers/flickreels) | `flickreels` | 713 | 31,873 |
 | [RaptDrama](https://dramaapi.live/providers/raptdrama) | `raptdrama` | 379 | 17,405 |
-| [DramaNova](https://dramaapi.live/providers/dramanova) | `dramanova` | 255 | 13,331 |
-| [PineDrama](https://dramaapi.live/providers/pinadrama) | `pinadrama` | 250 | 13,912 |
+| [DramaNova](https://dramaapi.live/providers/dramanova) | `dramanova` | 358 | 17,411 |
+| [PineDrama](https://dramaapi.live/providers/pinadrama) | `pinadrama` | 302 | 16,600 |
 | [FlexTV](https://dramaapi.live/providers/flextv) | `flextv` | 148 | 8,690 |
 | [WeTV](https://dramaapi.live/providers/wetv) | `wetv` | 78 | 1,645 |
 | [Velolo](https://dramaapi.live/providers/velolo) | `velolo` | 64 | 4,784 |
 | [ReelBuzz](https://dramaapi.live/providers/reelbuzz) | `reelbuzz` | 19 | 1,516 |
 
-153,937 series and 7,476,929 episodes in total. Live counts: https://dramaapi.live/api/status
+154,101 series and 7,484,259 episodes in total. Live counts: https://dramaapi.live/api/status
 
 ## Pricing
 
