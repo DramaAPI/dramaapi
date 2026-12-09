@@ -1,6 +1,6 @@
 # DramaAPI: Short Drama API
 
-**One REST API for short-drama platforms:** DramaBox, ReelShort, ShortMax, GoodShort, DramaWave, MoboReels, NetShort, FlickReels and more. Search series, list episodes and get playable stream URLs with subtitles, all with the same JSON shape on every provider.
+**One REST API for short-drama platforms:** DramaBox, ReelShort, ShortMax, GoodShort, DramaWave, MoboReels, NetShort, FlickReels, Playlet and more. Search series, list episodes and get playable stream URLs with subtitles, all with the same JSON shape on every provider.
 
 **Website:** https://dramaapi.live · **Docs:** https://dramaapi.live/docs · **Free key:** https://dramaapi.live/register
 
@@ -14,7 +14,7 @@ curl -H "X-API-Key: YOUR_KEY" "https://dramaapi.live/api/v1/search?keyword=billi
 
 ## Features
 
-- **20 providers** behind one interface. Switching platforms means changing one word in the path.
+- **21 providers** behind one interface. Switching platforms means changing one word in the path.
 - **Search, series details, episode lists and stream URLs** (HLS or MP4) as JSON.
 - **Subtitles** as WebVTT files per language where the provider has them (DramaWave up to 31 languages, WeTV, DramaNova, MoboReels).
 - **Many languages:** English, Spanish, Portuguese, Indonesian, Thai, Korean, Japanese, Arabic, Turkish and more.
@@ -24,7 +24,7 @@ curl -H "X-API-Key: YOUR_KEY" "https://dramaapi.live/api/v1/search?keyword=billi
 
 **[DramaFlix.tv](https://dramaflix.tv)** is our own consumer streaming site, built from the ground up on DramaAPI. Nothing is scraped or stored separately — every title, episode list and stream URL it shows comes straight from the endpoints documented here. It's both a showcase and the clearest answer to "what can I build with this?"
 
-- **150K+ short dramas** from 20 providers in one catalogue, with global search across all of them.
+- **150K+ short dramas** from 21 providers in one catalogue, with global search across all of them.
 - **In-browser playback:** HLS streaming with per-language WebVTT subtitles, continue-watching and episode progress.
 - **20+ interface languages** with localised catalogues, categories and search.
 - **Free viewer accounts and VIP**, responsive on phone, tablet and desktop.
@@ -142,9 +142,10 @@ All guides: https://dramaapi.live/guides
 | [FlexTV](https://dramaapi.live/providers/flextv) | `flextv` | 148 | 8,690 |
 | [WeTV](https://dramaapi.live/providers/wetv) | `wetv` | 78 | 1,645 |
 | [Velolo](https://dramaapi.live/providers/velolo) | `velolo` | 64 | 4,784 |
+| [Playlet](https://dramaapi.live/providers/playlet) | `playlet` | 23 | 1,177 |
 | [ReelBuzz](https://dramaapi.live/providers/reelbuzz) | `reelbuzz` | 19 | 1,516 |
 
-154,101 series and 7,484,259 episodes in total. Live counts: https://dramaapi.live/api/status
+154,124 series and 7,485,436 episodes in total. Live counts: https://dramaapi.live/api/status
 
 ## Pricing
 
