@@ -127,7 +127,6 @@ All guides: https://dramaapi.live/guides
 | [DramaBox](https://dramaapi.live/providers/dramabox) | `dramabox` | 25,133 | 1,562,376 |
 | [MoboReels](https://dramaapi.live/providers/moboreels) | `moboreels` | 23,414 | 1,145,040 |
 | [NetShort](https://dramaapi.live/providers/netshort2) | `netshort2` | 15,839 | 717,744 |
-| [FreeReels](https://dramaapi.live/providers/freereels) | `freereels` | 9,349 | 457,178 |
 | [Vigloo](https://dramaapi.live/providers/vigloo) | `vigloo` | 8,659 | 33,268 |
 | [ShortMax](https://dramaapi.live/providers/shortmax) | `shortmax` | 8,199 | 394,702 |
 | [GoodShort](https://dramaapi.live/providers/goodshort) | `goodshort` | 6,663 | 370,622 |
@@ -137,6 +136,7 @@ All guides: https://dramaapi.live/guides
 | [BonusTV](https://dramaapi.live/providers/bonustv) | `bonustv` | 1,656 | 79 |
 | [DramaWave](https://dramaapi.live/providers/dramawave) | `dramawave` | 786 | 38,640 |
 | [FlickReels](https://dramaapi.live/providers/flickreels) | `flickreels` | 713 | 31,873 |
+| [FreeReels](https://dramaapi.live/providers/freereels) | `freereels` | 649 | 32,782 |
 | [RaptDrama](https://dramaapi.live/providers/raptdrama) | `raptdrama` | 379 | 17,405 |
 | [DramaNova](https://dramaapi.live/providers/dramanova) | `dramanova` | 358 | 17,411 |
 | [PineDrama](https://dramaapi.live/providers/pinadrama) | `pinadrama` | 302 | 16,600 |
