@@ -4,8 +4,8 @@
 
 **Website:** https://dramaapi.live · **Docs:** https://dramaapi.live/docs · **Free key:** https://dramaapi.live/register
 
-> ### 🎬 New: [DramaFlix](https://dramaflix.tv) — a full streaming site built entirely on DramaAPI
-> We shipped **[DramaFlix.tv](https://dramaflix.tv)**, a complete consumer streaming site powered end to end by this API — 150K+ short dramas from every provider, global search, HLS playback with subtitles, in 20+ languages, with free accounts and VIP. It's a live, working proof that one DramaAPI key is enough to run a real product. See the [DramaFlix section](#dramaflix--a-full-streaming-site-on-one-api) below.
+> ### 🎬 New: [DramaFlix](https://dramaflix.tv) — a full streaming site *and Android app* built entirely on DramaAPI
+> We shipped **[DramaFlix.tv](https://dramaflix.tv)**, a complete consumer streaming site powered end to end by this API — 150K+ short dramas from every provider, global search, HLS playback with subtitles, in 20+ languages, with free accounts and VIP. There's now a **native Android app** too, built on the same endpoints. It's a live, working proof that one DramaAPI key is enough to run a real product. See the [DramaFlix section](#dramaflix--a-full-streaming-site-on-one-api) below.
 
 ```bash
 # search every platform at once, English catalogues only
@@ -28,8 +28,9 @@ curl -H "X-API-Key: YOUR_KEY" "https://dramaapi.live/api/v1/search?keyword=billi
 - **In-browser playback:** HLS streaming with per-language WebVTT subtitles, continue-watching and episode progress.
 - **20+ interface languages** with localised catalogues, categories and search.
 - **Free viewer accounts and VIP**, responsive on phone, tablet and desktop.
+- **Native Android app** (Kotlin + Jetpack Compose + Media3/ExoPlayer, not a WebView) wired to the same endpoints — HLS playback with subtitles, continue-watching, a Reels-style vertical player, 22 interface languages and in-app updates. Latest build **v1.6.0**, [download the APK](https://dramaflix.tv/app/dramaflix-26.apk).
 
-If you're evaluating the API, [open DramaFlix](https://dramaflix.tv) — everything you see there is a few `search` / `episodes` / `play` calls away in your own app.
+If you're evaluating the API, [open DramaFlix](https://dramaflix.tv) — everything you see there, on the web or in the Android app, is a few `search` / `episodes` / `play` calls away in your own app.
 
 ## Endpoints
 
@@ -131,22 +132,22 @@ All guides: https://dramaapi.live/guides
 | [ShortMax](https://dramaapi.live/providers/shortmax) | `shortmax` | 8,199 | 394,702 |
 | [GoodShort](https://dramaapi.live/providers/goodshort) | `goodshort` | 6,663 | 370,622 |
 | [HappyShort](https://dramaapi.live/providers/happyshort) | `happyshort` | 4,472 | 323,553 |
-| [JoyReels](https://dramaapi.live/providers/joyreels) | `joyreels` | 3,056 | 160,710 |
+| [JoyReels](https://dramaapi.live/providers/joyreels) | `joyreels` | 3,053 | 160,560 |
 | [KalosTV](https://dramaapi.live/providers/kalostv) | `kalostv` | 1,718 | 108,228 |
 | [BonusTV](https://dramaapi.live/providers/bonustv) | `bonustv` | 1,656 | 79 |
-| [DramaWave](https://dramaapi.live/providers/dramawave) | `dramawave` | 786 | 38,640 |
-| [FlickReels](https://dramaapi.live/providers/flickreels) | `flickreels` | 713 | 31,873 |
-| [FreeReels](https://dramaapi.live/providers/freereels) | `freereels` | 649 | 32,782 |
+| [DramaWave](https://dramaapi.live/providers/dramawave) | `dramawave` | 793 | 39,171 |
+| [FlickReels](https://dramaapi.live/providers/flickreels) | `flickreels` | 712 | 31,823 |
+| [FreeReels](https://dramaapi.live/providers/freereels) | `freereels` | 647 | 32,905 |
 | [RaptDrama](https://dramaapi.live/providers/raptdrama) | `raptdrama` | 379 | 17,405 |
-| [DramaNova](https://dramaapi.live/providers/dramanova) | `dramanova` | 358 | 17,411 |
 | [PineDrama](https://dramaapi.live/providers/pinadrama) | `pinadrama` | 302 | 16,600 |
+| [DramaNova](https://dramaapi.live/providers/dramanova) | `dramanova` | 255 | 17,411 |
 | [FlexTV](https://dramaapi.live/providers/flextv) | `flextv` | 148 | 8,690 |
 | [WeTV](https://dramaapi.live/providers/wetv) | `wetv` | 78 | 1,645 |
 | [Velolo](https://dramaapi.live/providers/velolo) | `velolo` | 64 | 4,784 |
 | [Playlet](https://dramaapi.live/providers/playlet) | `playlet` | 23 | 1,177 |
 | [ReelBuzz](https://dramaapi.live/providers/reelbuzz) | `reelbuzz` | 19 | 1,516 |
 
-154,692 series and 7,520,842 episodes in total. Live counts: https://dramaapi.live/api/status
+154,671 series and 7,518,672 episodes in total. Live counts: https://dramaapi.live/api/status
 
 ## Pricing
 
