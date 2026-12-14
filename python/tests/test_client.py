@@ -9,7 +9,8 @@ from pathlib import Path
 from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-from dramaapi import DramaAPI, DramaAPIError  # noqa: E402
+from dramaapi import (AuthenticationError, DramaAPI, DramaAPIError, NotFoundError,  # noqa: E402
+                      QuotaExceededError, UnavailableError)
 
 
 class _Resp(io.BytesIO):
@@ -90,6 +91,24 @@ class ClientTests(unittest.TestCase):
         with self._patch(_ok({"status": False, "error": "bad", "code": 400})):
             with self.assertRaises(DramaAPIError):
                 self.api.status()
+
+    def test_error_subclasses(self):
+        cases = [(401, AuthenticationError), (403, AuthenticationError), (404, NotFoundError),
+                 (429, QuotaExceededError), (503, UnavailableError), (500, DramaAPIError)]
+        for code, cls in cases:
+            with self.subTest(code=code):
+                with self._patch(_http_error(code, {"status": False, "error": "e", "code": code})):
+                    with self.assertRaises(cls) as cm:
+                        self.api.status()
+                self.assertIs(type(cm.exception), cls)
+                self.assertIsInstance(cm.exception, DramaAPIError)
+
+    def test_inactive_key_is_authentication_error(self):
+        msg = "This API key is not activated yet. Activate it in your DramaAPI account."
+        with self._patch(_http_error(401, {"status": False, "error": msg, "code": 401})):
+            with self.assertRaises(AuthenticationError) as cm:
+                self.api.search("x")
+        self.assertIn("not activated", cm.exception.message)
 
     def test_iter_episodes_pages(self):
         p1 = _ok({"status": True, "episodes": [{"number": 1}, {"number": 2}], "hasMore": True})

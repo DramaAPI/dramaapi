@@ -17,8 +17,9 @@ import urllib.parse
 import urllib.request
 from typing import Any, Iterator, Optional, Sequence, Union
 
-__all__ = ["DramaAPI", "DramaAPIError"]
-__version__ = "0.1.0"
+__all__ = ["DramaAPI", "DramaAPIError", "AuthenticationError", "NotFoundError",
+           "QuotaExceededError", "UnavailableError"]
+__version__ = "0.2.0"
 
 DEFAULT_BASE_URL = "https://dramaapi.live"
 
@@ -27,13 +28,43 @@ class DramaAPIError(Exception):
     """Raised for any non-successful response.
 
     `code` is the HTTP status the API returned (401 bad key, 404 unknown
-    series, 429 quota used up, 503 episode not playable on the source).
+    series, 429 quota used up, 503 episode not playable on the source, 0 for
+    network errors). Catch a subclass below to handle one case only.
     """
 
     def __init__(self, code: int, message: str):
         super().__init__(f"{code}: {message}")
         self.code = code
         self.message = message
+
+
+class AuthenticationError(DramaAPIError):
+    """401/403: the key is missing, wrong, expired or not activated yet.
+
+    Keys created through the Telegram bot (@DramaAPIBot) start inactive;
+    activate them in your account or with the bot's /key command.
+    """
+
+
+class NotFoundError(DramaAPIError):
+    """404: unknown provider, series or episode."""
+
+
+class QuotaExceededError(DramaAPIError):
+    """429: the daily quota is used up, or too many requests in a short time."""
+
+
+class UnavailableError(DramaAPIError):
+    """503: the episode is locked or removed on the source platform."""
+
+
+_ERRORS = {401: AuthenticationError, 403: AuthenticationError, 404: NotFoundError,
+           429: QuotaExceededError, 503: UnavailableError}
+
+
+def _error(code: int, message: str) -> DramaAPIError:
+    """The most specific error class for an HTTP status (all are DramaAPIError)."""
+    return _ERRORS.get(code, DramaAPIError)(code, message)
 
 
 class DramaAPI:
@@ -122,7 +153,7 @@ class DramaAPI:
         except urllib.error.URLError as ex:
             raise DramaAPIError(0, f"network error: {ex.reason}") from None
         if isinstance(data, dict) and data.get("status") is False:
-            raise DramaAPIError(int(data.get("code") or 0), str(data.get("error") or "error"))
+            raise _error(int(data.get("code") or 0), str(data.get("error") or "error"))
         return data
 
 
@@ -140,4 +171,4 @@ def _error_from(ex: urllib.error.HTTPError) -> DramaAPIError:
         msg = body.get("error") or body.get("detail") or ex.reason
     except Exception:
         msg = ex.reason
-    return DramaAPIError(ex.code, str(msg))
+    return _error(ex.code, str(msg))

@@ -1,6 +1,6 @@
 {
   "name": "dramaapi",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "JavaScript client for DramaAPI: search 20+ short-drama platforms (DramaBox, ReelShort, ShortMax, GoodShort…), list episodes and get stream URLs.",
   "type": "module",
   "main": "./index.js",

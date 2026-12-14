@@ -6,6 +6,15 @@ export declare class DramaAPIError extends Error {
   constructor(code: number, message: string);
 }
 
+/** 401/403: the key is missing, wrong, expired or not activated yet. */
+export declare class AuthenticationError extends DramaAPIError {}
+/** 404: unknown provider, series or episode. */
+export declare class NotFoundError extends DramaAPIError {}
+/** 429: the daily quota is used up, or too many requests in a short time. */
+export declare class QuotaExceededError extends DramaAPIError {}
+/** 503: the episode is locked or removed on the source platform. */
+export declare class UnavailableError extends DramaAPIError {}
+
 export interface Series {
   id: string;
   title: string;

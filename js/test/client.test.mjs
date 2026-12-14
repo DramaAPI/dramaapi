@@ -1,7 +1,8 @@
 // Offline tests: fetch is injected, no network or key needed.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { DramaAPI, DramaAPIError } from "../index.js";
+import { DramaAPI, DramaAPIError, AuthenticationError, NotFoundError,
+         QuotaExceededError, UnavailableError } from "../index.js";
 
 function fakeFetch(...responses) {
   const calls = [];
@@ -49,6 +50,22 @@ test("fastapi detail error body", async () => {
   const f = fakeFetch([404, { detail: { status: false, error: "Drama not found", code: 404 } }]);
   await assert.rejects(new DramaAPI("k", { fetch: f }).detail("reelshort", "nope"),
     (e) => e.code === 404 && /Drama not found/.test(e.message));
+});
+
+test("error subclasses by status", async () => {
+  const cases = [[401, AuthenticationError], [403, AuthenticationError], [404, NotFoundError],
+                 [429, QuotaExceededError], [503, UnavailableError], [500, DramaAPIError]];
+  for (const [code, E] of cases) {
+    const f = fakeFetch([code, { status: false, error: "e", code }]);
+    await assert.rejects(new DramaAPI("k", { fetch: f }).status(),
+      (e) => e.constructor === E && e instanceof DramaAPIError && e.name === E.name && e.code === code);
+  }
+});
+
+test("inactive key is an AuthenticationError", async () => {
+  const f = fakeFetch([401, { status: false, error: "This API key is not activated yet.", code: 401 }]);
+  await assert.rejects(new DramaAPI("k", { fetch: f }).search("x"),
+    (e) => e instanceof AuthenticationError && /not activated/.test(e.message));
 });
 
 test("iterEpisodes pages", async () => {

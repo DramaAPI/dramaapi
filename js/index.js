@@ -1,16 +1,34 @@
 // JavaScript client for DramaAPI, one REST API for 20+ short-drama platforms.
 // Node 18+ or any browser with fetch. Docs: https://dramaapi.live/docs
 
-export const VERSION = "0.1.0";
+export const VERSION = "0.2.0";
 const DEFAULT_BASE_URL = "https://dramaapi.live";
 
 /** Raised for any non-successful response; `code` is the HTTP status. */
 export class DramaAPIError extends Error {
   constructor(code, message) {
     super(`${code}: ${message}`);
-    this.name = "DramaAPIError";
+    this.name = new.target.name;
     this.code = code;
   }
+}
+
+/** 401/403: the key is missing, wrong, expired or not activated yet (Telegram keys start inactive). */
+export class AuthenticationError extends DramaAPIError {}
+/** 404: unknown provider, series or episode. */
+export class NotFoundError extends DramaAPIError {}
+/** 429: the daily quota is used up, or too many requests in a short time. */
+export class QuotaExceededError extends DramaAPIError {}
+/** 503: the episode is locked or removed on the source platform. */
+export class UnavailableError extends DramaAPIError {}
+
+const ERRORS = { 401: AuthenticationError, 403: AuthenticationError, 404: NotFoundError,
+                 429: QuotaExceededError, 503: UnavailableError };
+
+/** The most specific error class for an HTTP status (all extend DramaAPIError). */
+function apiError(code, message) {
+  const E = ERRORS[code] || DramaAPIError;
+  return new E(code, message);
 }
 
 const seg = (v) => encodeURIComponent(String(v));
@@ -84,8 +102,8 @@ export class DramaAPI {
     // FastAPI wraps HTTPException payloads in { detail: … }
     if (data && typeof data.detail === "object" && data.detail) data = data.detail;
     if (!res.ok || data?.status === false) {
-      throw new DramaAPIError(res.ok ? Number(data?.code || 0) : res.status,
-                              String(data?.error || data?.detail || res.statusText || "error"));
+      throw apiError(res.ok ? Number(data?.code || 0) : res.status,
+                     String(data?.error || data?.detail || res.statusText || "error"));
     }
     return data;
   }

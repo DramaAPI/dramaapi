@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "dramaapi"
-version = "0.1.0"
+version = "0.2.0"
 description = "Python client for DramaAPI: search 20+ short-drama platforms (DramaBox, ReelShort, ShortMax, GoodShort…), list episodes and get stream URLs."
 readme = "README.md"
 requires-python = ">=3.8"
