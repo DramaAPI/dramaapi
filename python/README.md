@@ -7,7 +7,7 @@ pip install dramaapi
 ```
 
 ```python
-from dramaapi import DramaAPI, DramaAPIError
+from dramaapi import DramaAPI, UnavailableError
 
 api = DramaAPI("YOUR_KEY")          # or set DRAMAAPI_KEY
 
@@ -22,8 +22,8 @@ try:
     print(play["format"], play["streamUrl"])
     for sub in play.get("subtitles", []):
         print(sub["language"], sub["url"])
-except DramaAPIError as e:
-    print(e.code, e.message)        # 503: episode not playable on the source
+except UnavailableError as e:
+    print(e.message)                # 503: episode not playable on the source
 ```
 
 | Method | Endpoint |
@@ -37,8 +37,8 @@ except DramaAPIError as e:
 | `iter_episodes(provider, series_id)` | pages through every episode |
 | `play(provider, series_id, episode)` | `GET /{provider}/api/v1/play/{id}/{ep}` |
 
-Errors raise `DramaAPIError` with `.code` (401 bad key, 404 unknown series, 429 quota used, 503 not playable). Stream URLs are often signed for about an hour, so call `play()` again rather than storing them.
+Errors raise `DramaAPIError` with `.code` and `.message`, as one of its subclasses: `AuthenticationError` (401/403: bad, expired or not yet activated key), `NotFoundError` (404), `QuotaExceededError` (429) or `UnavailableError` (503: not playable on the source). Network failures raise a plain `DramaAPIError` with code 0. Stream URLs are often signed for about an hour, so call `play()` again rather than storing them.
 
-Free 7-day key: https://dramaapi.live/register · Full reference: https://dramaapi.live/docs
+Free 7-day key: https://dramaapi.live/register or [@DramaAPIBot](https://t.me/DramaAPIBot) on Telegram · Full reference: https://dramaapi.live/docs
 
 MIT licensed.

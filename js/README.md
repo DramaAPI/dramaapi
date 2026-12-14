@@ -7,7 +7,7 @@ npm install dramaapi
 ```
 
 ```js
-import { DramaAPI, DramaAPIError } from "dramaapi";
+import { DramaAPI, UnavailableError } from "dramaapi";
 
 const api = new DramaAPI("YOUR_KEY");   // or set DRAMAAPI_KEY
 
@@ -24,7 +24,8 @@ try {
   console.log(play.format, play.streamUrl);
   for (const sub of play.subtitles ?? []) console.log(sub.language, sub.url);
 } catch (e) {
-  if (e instanceof DramaAPIError) console.log(e.code, e.message); // 503: not playable on the source
+  if (e instanceof UnavailableError) console.log(e.message); // 503: not playable on the source
+  else throw e;
 }
 ```
 
@@ -39,8 +40,8 @@ try {
 | `iterEpisodes(provider, seriesId)` | pages through every episode |
 | `play(provider, seriesId, episode)` | `GET /{provider}/api/v1/play/{id}/{ep}` |
 
-Errors throw `DramaAPIError` with `.code` (401 bad key, 404 unknown series, 429 quota used, 503 not playable). Stream URLs are often signed for about an hour, so call `play()` again rather than storing them. Keep your key on the server side; do not ship it in browser code.
+Errors throw `DramaAPIError` with `.code`, as one of its subclasses: `AuthenticationError` (401/403: bad, expired or not yet activated key), `NotFoundError` (404), `QuotaExceededError` (429) or `UnavailableError` (503: not playable on the source). Network failures throw a plain `DramaAPIError` with code 0. Stream URLs are often signed for about an hour, so call `play()` again rather than storing them. Keep your key on the server side; do not ship it in browser code.
 
-Free 7-day key: https://dramaapi.live/register · Full reference: https://dramaapi.live/docs
+Free 7-day key: https://dramaapi.live/register or [@DramaAPIBot](https://t.me/DramaAPIBot) on Telegram · Full reference: https://dramaapi.live/docs
 
 MIT licensed.
