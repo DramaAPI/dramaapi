@@ -4,6 +4,11 @@
 
 const BASE = 'https://dramaapi.live';
 
+if (!getenv('DRAMAAPI_KEY')) {
+    fwrite(STDERR, "Set DRAMAAPI_KEY. Get a free key at https://dramaapi.live/register or from @DramaAPIBot on Telegram.\n");
+    exit(1);
+}
+
 function api(string $path): array {
     $ctx = stream_context_create(['http' => [
         'header' => 'X-API-Key: ' . getenv('DRAMAAPI_KEY'),

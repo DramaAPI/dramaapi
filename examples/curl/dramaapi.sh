@@ -2,6 +2,7 @@
 # DramaAPI example with cURL and jq.
 # Run: DRAMAAPI_KEY=your_key ./dramaapi.sh dramabox love
 set -euo pipefail
+: "${DRAMAAPI_KEY:?Set DRAMAAPI_KEY. Get a free key at https://dramaapi.live/register or from @DramaAPIBot on Telegram.}"
 BASE="https://dramaapi.live"
 PROVIDER="${1:-dramawave}"
 KEYWORD="${2:-love}"

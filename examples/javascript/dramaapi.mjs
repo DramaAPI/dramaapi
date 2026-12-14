@@ -2,6 +2,10 @@
 // Run: DRAMAAPI_KEY=your_key node dramaapi.mjs dramabox love
 const BASE = 'https://dramaapi.live';
 const KEY = process.env.DRAMAAPI_KEY;
+if (!KEY) {
+  console.error('Set DRAMAAPI_KEY. Get a free key at https://dramaapi.live/register or from @DramaAPIBot on Telegram.');
+  process.exit(1);
+}
 const [provider = 'dramawave', keyword = 'love'] = process.argv.slice(2);
 
 async function api(path) {

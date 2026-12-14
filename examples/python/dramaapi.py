@@ -10,7 +10,8 @@ from urllib.parse import quote
 import requests
 
 BASE = "https://dramaapi.live"
-KEY = os.environ["DRAMAAPI_KEY"]
+KEY = os.environ.get("DRAMAAPI_KEY") or sys.exit(
+    "Set DRAMAAPI_KEY. Get a free key at https://dramaapi.live/register or from @DramaAPIBot on Telegram.")
 
 
 def api(path: str) -> dict:
