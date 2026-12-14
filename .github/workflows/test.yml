@@ -10,8 +10,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # 3.8/3.9 artık GitHub runner'larında yok (EOL)
-        python: ["3.10", "3.13"]
+        # 3.8/3.9 are end-of-life and no longer on GitHub runners
+        python: ["3.10", "3.13", "3.14"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-python@v6
@@ -24,7 +24,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        node: ["18", "22"]
+        node: ["18", "22", "24"]
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
