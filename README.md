@@ -2,7 +2,7 @@
 
 **One REST API for short-drama platforms:** DramaBox, ReelShort, ShortMax, GoodShort, DramaWave, MoboReels, NetShort, FlickReels, Playlet, FreeReels and more. Search series, list episodes and get playable stream URLs with subtitles, all with the same JSON shape on every provider.
 
-**Website:** https://dramaapi.live · **Docs:** https://dramaapi.live/docs · **Free key:** https://dramaapi.live/register
+**Website:** https://dramaapi.live · **Docs:** https://dramaapi.live/docs · **Free key:** https://dramaapi.live/register · **Telegram:** [@DramaAPIBot](https://t.me/DramaAPIBot)
 
 > ### 🎬 New: [DramaFlix](https://dramaflix.tv) — a full streaming site *and Android app* built entirely on DramaAPI
 > We shipped **[DramaFlix.tv](https://dramaflix.tv)**, a complete consumer streaming site powered end to end by this API — 150K+ short dramas from every provider, global search, HLS playback with subtitles, in 20+ languages, with free accounts and VIP. There's now a **native Android app** too, built on the same endpoints. It's a live, working proof that one DramaAPI key is enough to run a real product. See the [DramaFlix section](#dramaflix--a-full-streaming-site-on-one-api) below.
@@ -31,6 +31,15 @@ curl -H "X-API-Key: YOUR_KEY" "https://dramaapi.live/api/v1/search?keyword=billi
 - **Native Android app** (Kotlin + Jetpack Compose + Media3/ExoPlayer, not a WebView) wired to the same endpoints — HLS playback with subtitles, continue-watching, a Reels-style vertical player, 22 interface languages and in-app updates. Latest build **v1.6.0**, [download the APK](https://dramaflix.tv/app/dramaflix-26.apk).
 
 If you're evaluating the API, [open DramaFlix](https://dramaflix.tv) — everything you see there, on the web or in the Android app, is a few `search` / `episodes` / `play` calls away in your own app.
+
+## Telegram
+
+DramaAPI also lives in Telegram, so you can get started without an email address:
+
+- **[@DramaAPIBot](https://t.me/DramaAPIBot):** open the bot and tap **Open DramaAPI** to sign in with your Telegram account (no password, no email). The bot shows your key (`/key`), links to the docs (`/docs`) and sends payment receipts and key notices straight to the chat. It speaks the same 23 languages as the website.
+- **[@DramaAPI_Support](https://t.me/DramaAPI_Support):** questions about the API, a provider or your plan? Message the team directly.
+
+Keys created through Telegram start **inactive**, and the 7-day trial begins when you activate the key (with the button in your account or in the bot's `/key` reply). Until then, API calls return `401` with *"This API key is not activated yet."*
 
 ## Endpoints
 
@@ -68,6 +77,13 @@ OpenAPI 3 spec: [openapi/dramaapi.json](openapi/dramaapi.json) (import into Post
 
 Errors use the same shape on every endpoint: `{ "status": false, "error": "...", "code": 404 }`.
 
+| Code | Meaning |
+|---|---|
+| `401` | Missing, invalid or expired key, or a Telegram key that is not activated yet |
+| `404` | Unknown provider, series or episode |
+| `429` | Daily quota used up (it resets 24 hours after your first request), or too many requests in a minute |
+| `503` | The episode is locked or removed on the source platform; try another episode or provider |
+
 ## SDKs
 
 Zero-dependency clients with the same methods in both languages: `search`, `home`, `detail`, `episodes`, `iterEpisodes`, `play`.
@@ -96,6 +112,19 @@ import { DramaAPI } from "dramaapi";
 const api = new DramaAPI("YOUR_KEY");
 const { results: [hit] } = await api.search("billionaire", { lang: "en" });
 console.log((await api.play(hit.provider, hit.id, 1)).streamUrl);
+```
+
+From SDK 0.2.0, both SDKs raise a `DramaAPIError` (with `.code`) for any failed call, and a more specific subclass when you want to handle one case: `AuthenticationError` (401/403), `NotFoundError` (404), `QuotaExceededError` (429) and `UnavailableError` (503).
+
+```python
+from dramaapi import DramaAPI, QuotaExceededError, UnavailableError
+
+try:
+    stream = api.play("dramabox", series_id, 12)["streamUrl"]
+except UnavailableError:
+    stream = None          # locked on the source: skip this episode
+except QuotaExceededError:
+    raise SystemExit("Daily quota used up, upgrade at https://dramaapi.live/#pricing")
 ```
 
 ## Examples
@@ -139,15 +168,15 @@ All guides: https://dramaapi.live/guides
 | [FlickReels](https://dramaapi.live/providers/flickreels) | `flickreels` | 712 | 31,823 |
 | [FreeReels](https://dramaapi.live/providers/freereels) | `freereels` | 647 | 32,905 |
 | [RaptDrama](https://dramaapi.live/providers/raptdrama) | `raptdrama` | 379 | 17,405 |
-| [PineDrama](https://dramaapi.live/providers/pinadrama) | `pinadrama` | 302 | 16,600 |
-| [DramaNova](https://dramaapi.live/providers/dramanova) | `dramanova` | 255 | 17,411 |
+| [PineDrama](https://dramaapi.live/providers/pinadrama) | `pinadrama` | 363 | 19,667 |
+| [DramaNova](https://dramaapi.live/providers/dramanova) | `dramanova` | 255 | 13,331 |
 | [FlexTV](https://dramaapi.live/providers/flextv) | `flextv` | 148 | 8,690 |
 | [WeTV](https://dramaapi.live/providers/wetv) | `wetv` | 78 | 1,645 |
 | [Velolo](https://dramaapi.live/providers/velolo) | `velolo` | 64 | 4,784 |
 | [Playlet](https://dramaapi.live/providers/playlet) | `playlet` | 23 | 1,177 |
 | [ReelBuzz](https://dramaapi.live/providers/reelbuzz) | `reelbuzz` | 19 | 1,516 |
 
-154,671 series and 7,518,672 episodes in total. Live counts: https://dramaapi.live/api/status
+154,732 series and 7,517,659 episodes in total. Live counts: https://dramaapi.live/api/status
 
 ## Pricing
 
