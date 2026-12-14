@@ -1,13 +1,13 @@
-"""Herkese açık OpenAPI spec'lerini canlı gateway spec'inden üretir.
+"""Builds the public OpenAPI specs from the live gateway spec.
 
     python3 openapi/build.py
 
-- openapi/dramaapi.json : doğrudan kullanım (X-API-Key güvenlik şeması)
-- openapi/rapidapi.json : RapidAPI içe aktarma (güvenlik yok — kimliği RapidAPI
-  yönetir, gateway X-RapidAPI-Proxy-Secret ile doğrular)
+- openapi/dramaapi.json : direct use (X-API-Key security scheme)
+- openapi/rapidapi.json : RapidAPI import (no security scheme; RapidAPI handles
+  auth and the gateway checks X-RapidAPI-Proxy-Secret)
 
-Canlı spec /auth, /billing, /contact gibi iç uçları da içeriyor; burada
-yalnız herkese açık 8 uç alınır. Sağlayıcı listesi /api/status'tan gelir.
+The live spec also contains internal routes (/auth, /billing, /contact, ...);
+only the 8 public endpoints are kept here. The provider list comes from /api/status.
 """
 import copy
 import json
@@ -59,7 +59,7 @@ PARAM_EXAMPLES = {"keyword": "billionaire", "lang": "en", "series_id": "rs-billi
 
 
 def fetch(path):
-    # Cloudflare varsayılan Python-urllib User-Agent'ını 403 ile engelliyor
+    # Cloudflare blocks the default Python-urllib User-Agent with a 403
     req = urllib.request.Request(BASE + path, headers={"User-Agent": "dramaapi-openapi-build/1.0"})
     with urllib.request.urlopen(req, timeout=30) as r:
         return json.loads(r.read())
@@ -77,7 +77,7 @@ def build():
         op["operationId"] = summary.lower().replace(" ", "_")
         params = []
         for prm in op.get("parameters", []):
-            if prm["name"] == "legacy":          # iç parametre
+            if prm["name"] == "legacy":          # internal parameter
                 continue
             if prm["name"] == "provider" and prm["in"] == "path":
                 prm["schema"] = {"type": "string", "enum": slugs}
@@ -90,7 +90,7 @@ def build():
         ok = op.setdefault("responses", {}).setdefault("200", {"description": "OK"})
         if path in EXAMPLES:
             ok["content"] = {"application/json": {"schema": {"type": "object"}, "example": EXAMPLES[path]}}
-        for code, text in (("401", "Missing or invalid credentials"), ("404", "Unknown provider or series"),
+        for code, text in (("401", "Missing, invalid, expired or not yet activated API key"), ("404", "Unknown provider or series"),
                            ("429", "Quota used up"), ("503", "Episode not playable on the source")):
             if code == "503" and "play" not in path:
                 continue
@@ -115,7 +115,7 @@ def build():
         "paths": paths,
         "components": {"schemas": live.get("components", {}).get("schemas", {})},
     }
-    # 3.1 → 3.0: FastAPI'nin anyOf[...,null] kalıbını nullable'a çevir (RapidAPI 3.0 bekler)
+    # 3.1 → 3.0: turn FastAPI's anyOf[...,null] into nullable (RapidAPI expects 3.0)
     def fix(o):
         if isinstance(o, dict):
             if "anyOf" in o and any(x == {"type": "null"} for x in o["anyOf"]):
@@ -139,7 +139,7 @@ def build():
 
     (OUT / "dramaapi.json").write_text(json.dumps(direct, indent=2, ensure_ascii=False) + "\n")
     (OUT / "rapidapi.json").write_text(json.dumps(rapid, indent=2, ensure_ascii=False) + "\n")
-    print(f"{len(paths)} uç, {len(slugs)} sağlayıcı → dramaapi.json, rapidapi.json")
+    print(f"{len(paths)} endpoints, {len(slugs)} providers → dramaapi.json, rapidapi.json")
 
 
 if __name__ == "__main__":

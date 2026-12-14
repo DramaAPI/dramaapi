@@ -3,7 +3,7 @@
   "info": {
     "title": "DramaAPI",
     "version": "1.0.0",
-    "description": "One REST API for 20 short-drama platforms (DramaBox, ReelShort, ShortMax, GoodShort, DramaWave, MoboReels and more): search 173,969 series, list episodes and get playable HLS/MP4 stream URLs with subtitles. Every provider returns the same JSON shape.\n\nDocs: https://dramaapi.live/docs",
+    "description": "One REST API for 22 short-drama platforms (DramaBox, ReelShort, ShortMax, GoodShort, DramaWave, MoboReels and more): search 154,732 series, list episodes and get playable HLS/MP4 stream URLs with subtitles. Every provider returns the same JSON shape.\n\nDocs: https://dramaapi.live/docs",
     "contact": {
       "name": "DramaAPI",
       "url": "https://dramaapi.live",
@@ -49,7 +49,7 @@
             }
           },
           "401": {
-            "description": "Missing or invalid credentials"
+            "description": "Missing, invalid, expired or not yet activated API key"
           },
           "404": {
             "description": "Unknown provider or series"
@@ -80,7 +80,7 @@
             }
           },
           "401": {
-            "description": "Missing or invalid credentials"
+            "description": "Missing, invalid, expired or not yet activated API key"
           },
           "404": {
             "description": "Unknown provider or series"
@@ -198,7 +198,7 @@
             }
           },
           "401": {
-            "description": "Missing or invalid credentials"
+            "description": "Missing, invalid, expired or not yet activated API key"
           },
           "404": {
             "description": "Unknown provider or series"
@@ -230,6 +230,7 @@
                 "dramawave",
                 "flextv",
                 "flickreels",
+                "freereels",
                 "goodshort",
                 "happyshort",
                 "joyreels",
@@ -237,6 +238,7 @@
                 "moboreels",
                 "netshort2",
                 "pinadrama",
+                "playlet",
                 "raptdrama",
                 "reelbuzz",
                 "reelshort",
@@ -332,7 +334,7 @@
             }
           },
           "401": {
-            "description": "Missing or invalid credentials"
+            "description": "Missing, invalid, expired or not yet activated API key"
           },
           "404": {
             "description": "Unknown provider or series"
@@ -365,6 +367,7 @@
                 "dramawave",
                 "flextv",
                 "flickreels",
+                "freereels",
                 "goodshort",
                 "happyshort",
                 "joyreels",
@@ -372,6 +375,7 @@
                 "moboreels",
                 "netshort2",
                 "pinadrama",
+                "playlet",
                 "raptdrama",
                 "reelbuzz",
                 "reelshort",
@@ -431,7 +435,7 @@
             }
           },
           "401": {
-            "description": "Missing or invalid credentials"
+            "description": "Missing, invalid, expired or not yet activated API key"
           },
           "404": {
             "description": "Unknown provider or series"
@@ -464,6 +468,7 @@
                 "dramawave",
                 "flextv",
                 "flickreels",
+                "freereels",
                 "goodshort",
                 "happyshort",
                 "joyreels",
@@ -471,6 +476,7 @@
                 "moboreels",
                 "netshort2",
                 "pinadrama",
+                "playlet",
                 "raptdrama",
                 "reelbuzz",
                 "reelshort",
@@ -504,7 +510,7 @@
             }
           },
           "401": {
-            "description": "Missing or invalid credentials"
+            "description": "Missing, invalid, expired or not yet activated API key"
           },
           "404": {
             "description": "Unknown provider or series"
@@ -537,6 +543,7 @@
                 "dramawave",
                 "flextv",
                 "flickreels",
+                "freereels",
                 "goodshort",
                 "happyshort",
                 "joyreels",
@@ -544,6 +551,7 @@
                 "moboreels",
                 "netshort2",
                 "pinadrama",
+                "playlet",
                 "raptdrama",
                 "reelbuzz",
                 "reelshort",
@@ -618,7 +626,7 @@
             }
           },
           "401": {
-            "description": "Missing or invalid credentials"
+            "description": "Missing, invalid, expired or not yet activated API key"
           },
           "404": {
             "description": "Unknown provider or series"
@@ -651,6 +659,7 @@
                 "dramawave",
                 "flextv",
                 "flickreels",
+                "freereels",
                 "goodshort",
                 "happyshort",
                 "joyreels",
@@ -658,6 +667,7 @@
                 "moboreels",
                 "netshort2",
                 "pinadrama",
+                "playlet",
                 "raptdrama",
                 "reelbuzz",
                 "reelshort",
@@ -719,7 +729,7 @@
             }
           },
           "401": {
-            "description": "Missing or invalid credentials"
+            "description": "Missing, invalid, expired or not yet activated API key"
           },
           "404": {
             "description": "Unknown provider or series"
@@ -768,6 +778,24 @@
         ],
         "title": "ContactIn"
       },
+      "CouponCheck": {
+        "properties": {
+          "plan": {
+            "type": "string",
+            "title": "Plan"
+          },
+          "coupon": {
+            "type": "string",
+            "title": "Coupon",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "plan"
+        ],
+        "title": "CouponCheck"
+      },
       "HTTPValidationError": {
         "properties": {
           "detail": {
@@ -804,8 +832,10 @@
           "plan": {
             "type": "string",
             "enum": [
+              "starter",
               "pro",
-              "business"
+              "business",
+              "watcher"
             ],
             "title": "Plan"
           },
@@ -817,6 +847,11 @@
               "ltc"
             ],
             "title": "Network"
+          },
+          "coupon": {
+            "type": "string",
+            "title": "Coupon",
+            "default": ""
           }
         },
         "type": "object",
@@ -840,6 +875,93 @@
           "email"
         ],
         "title": "RegisterRequest"
+      },
+      "ReqEmail": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email"
+        ],
+        "title": "ReqEmail"
+      },
+      "ReqPlay": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "ep": {
+            "type": "integer",
+            "title": "Ep"
+          }
+        },
+        "type": "object",
+        "required": [
+          "provider",
+          "id",
+          "ep"
+        ],
+        "title": "ReqPlay"
+      },
+      "ReqSeries": {
+        "properties": {
+          "provider": {
+            "type": "string",
+            "title": "Provider"
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "provider",
+          "id"
+        ],
+        "title": "ReqSeries"
+      },
+      "ReqTg": {
+        "properties": {
+          "init_data": {
+            "type": "string",
+            "title": "Init Data"
+          }
+        },
+        "type": "object",
+        "required": [
+          "init_data"
+        ],
+        "title": "ReqTg"
+      },
+      "ReqVerify": {
+        "properties": {
+          "email": {
+            "type": "string",
+            "format": "email",
+            "title": "Email"
+          },
+          "code": {
+            "type": "string",
+            "title": "Code"
+          }
+        },
+        "type": "object",
+        "required": [
+          "email",
+          "code"
+        ],
+        "title": "ReqVerify"
       },
       "ValidationError": {
         "properties": {
